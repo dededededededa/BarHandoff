@@ -2,11 +2,15 @@
 
 **BarHandoff 为 Windows 版 [AI DAW（heshengtao/ai-daw）](https://github.com/heshengtao/ai-daw) 添加「Codex 编曲」面板。** 在右侧用中文聊天，Codex 通过宿主的本机 MCP 读取当前工程。你可以在钢琴卷帘里手动改几颗 MIDI 音符，再让它读回改动，在同一轨道续写下一段。无需来回导出和导入 MIDI。
 
+[中文文档](https://dededededededa.github.io/BarHandoff/) · [安装与首次只读检查](https://dededededededa.github.io/BarHandoff/quickstart/) · [四小节练习：手动改音后让 AI 续写](https://dededededededa.github.io/BarHandoff/examples/)
+
 **从哪里安装？** 已经装好 AI DAW 1.9.2 的用户，在本仓库点 **Code → Download ZIP**，按[安装步骤](#安装与启动)加载第三方应用扩展 `local-codex-music`。安装成功后，在 AI DAW 的面板菜单找「Codex 编曲」（Codex Studio）。需要可用的 Codex 账号，无需安装 VS Code。
 
 **能只改指定小节吗？** 在消息中写清轨名和起止小节，例如「只给电钢琴轨的第 3、4 小节续写」。这是一条给模型的指令，其余小节仍可写入。先用「只读」核对目标片段，再用「可编曲」写入，最后比较修改前后的音符。
 
 **BarHandoff** is a third-party Codex sidebar for AI DAW on Windows. Edit MIDI notes by hand in the piano roll, then ask Codex to read the changes and continue the phrase in the same project. Specify the track and bar numbers in chat. Codex cannot see your mouse selection.
+
+[English documentation](https://dededededededa.github.io/BarHandoff/en/) · [Install the sidebar](https://dededededededa.github.io/BarHandoff/en/quickstart/) · [Continue a four-bar MIDI phrase after a manual edit](https://dededededededa.github.io/BarHandoff/en/examples/)
 
 ## 适合我的编曲环境吗？
 
