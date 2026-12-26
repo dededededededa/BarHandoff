@@ -6,7 +6,10 @@
 <link rel="stylesheet" href="../theme.css"><link rel="icon" href="../mark.svg" type="image/svg+xml"></head><body>
 <header><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="9" fill="#202838"/><path d="M7 23h8m-4-6h9m-3-6h12" stroke="#ff835a" stroke-width="4" stroke-linecap="round"/><path d="M21 23h7" stroke="#a1e6cf" stroke-width="4" stroke-linecap="round"/></svg>BarHandoff</a><nav aria-label="文档"><a href="../">概览</a><a href="../quickstart/" aria-current="page">安装</a><a href="../examples/">四小节练习</a></nav><div class="links"><a href="https://github.com/dededededededa/BarHandoff">GitHub ↗</a><a class="lang" lang="en" href="../en/quickstart/">English</a></div></header>
 <main class="story"><p class="eyebrow">BARHANDOFF　/　安装</p><h1>在 AI DAW 右侧打开 Codex 编曲</h1>
- <p class="intro">从 <a href="https://github.com/dededededededa/BarHandoff">BarHandoff 的 GitHub 仓库</a>安装本地应用扩展。安装后从 AI DAW 的面板菜单打开「Codex 编曲」。</p>
+ <p class="intro">这里的 AI DAW 指 <a href="https://github.com/heshengtao/ai-daw">heshengtao/ai-daw</a> 发布的 Windows 数字音频工作站。<a href="https://github.com/dededededededa/BarHandoff">BarHandoff</a> 是为这款宿主开发的第三方 Codex 侧栏扩展。</p>
+<h2>在 AI DAW 里找哪个面板？</h2>
+<p>从下方源码入口安装后，在宿主的应用扩展列表核对 <code>local-codex-music</code>。从面板菜单打开「Codex 编曲」（Codex Studio），在右侧用中文聊天。</p>
+<p>如果打开的是 VS Code 里的 Codex，请回到 AI DAW。两个侧栏所在的程序不同。BarHandoff 通过 AI DAW 的本机 MCP 读取当前轨道和 MIDI 片段。</p>
 <h2>01　准备环境</h2>
 <ul><li>Windows 版 <a href="https://github.com/heshengtao/ai-daw">AI DAW</a>。面向 1.9.2 开发，安装脚本只放行 1.9.x，其他补丁版本的兼容性待验证。启动器按默认安装路径查找宿主。</li><li>建议使用 Node.js 24 与 Python 3.11。只编辑 MIDI 可以跳过音频模型与拆轨依赖。</li><li>准备已登录、额度可用的 Codex。启动器先查找 PATH 里的 <code>codex.exe</code>，再查找 Windows 桌面版内置程序。</li></ul>
 <h2>02　安装和启动</h2><ol><li>在 <a href="https://github.com/dededededededa/BarHandoff">GitHub 源码页</a>点 <strong>Code → Download ZIP</strong>，解压到固定、可写的目录。先核对源码与权限并保存自己的工程。</li><li>打开 AI DAW，启用本机 MCP。在含有 <code>setup.cjs</code> 的目录打开 PowerShell。</li><li>首次安装或更新时运行下面的命令。确认输出中有 <code>loaded</code>。</li></ol><pre><code>node setup.cjs</code></pre><p>安装成功后，在同一目录执行以下启动命令。日常使用只需运行这一步。</p><pre><code>python launch.py</code></pre>

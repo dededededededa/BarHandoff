@@ -59,6 +59,12 @@ footer .links{flex-shrink:0}
 .story ol,.story ul{padding-left:1.35em}
 .story li::marker{font-weight:bold;color:var(--tone)}
 .story .actions{margin-top:35px}
+.notes{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.notes caption{text-align:left;font-weight:700;padding:0 0 10px}
+.notes th,.notes td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.notes thead{background:var(--deep);color:white}
+.notes tbody tr:nth-child(5){border-top:2px solid #969ea8}
+.notes tbody tr:last-child{background:#fff0e4;color:#83321e;font-weight:bold}
 pre,blockquote,.note{margin:16px 0;border-radius:8px;padding:15px 20px}
 pre{background:var(--deep);color:var(--mint);overflow:auto;font-size:16px;line-height:1.7}
 code{background:#eaece8;border-radius:4px;padding:1px 5px;font-size:.92em}
