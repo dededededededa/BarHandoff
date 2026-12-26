@@ -1,18 +1,41 @@
-# BarHandoff · AI DAW 的 Codex 编曲侧栏
+# BarHandoff · 在 AI DAW 里用 Codex 编辑和续写 MIDI
 
-BarHandoff 是给 Windows 版 [AI DAW](https://github.com/heshengtao/ai-daw) 使用的独立扩展。你可以在钢琴卷帘里手动改几颗 MIDI 音符，让右侧的 Codex 读取当前工程，再接着写指定轨道的下一段。过程中不用来回导出 MIDI 文件。
+**BarHandoff 是 Windows 版 [AI DAW](https://github.com/heshengtao/ai-daw) 的第三方 Codex 侧栏扩展。** 在右侧「Codex 编曲」里用中文聊天改 MIDI，自己到钢琴卷帘里拖动音符，再让 Codex 读回你刚改的乐句，接着写下一段。整个过程在同一工程里完成，无需反复导出和导入 MIDI。
 
-**BarHandoff** is a third-party Codex sidebar for AI DAW on Windows. Edit MIDI notes in the piano roll, then ask Codex to inspect the current project and continue the arrangement on a specific track. The host provides the timeline, instruments and MCP interface. This repository contains the panel and local bridge.
+**从哪里安装？** 在本仓库点 **Code → Download ZIP**，按下方[安装步骤](#安装与启动)加载本地扩展。需要已安装的 AI DAW 和可用的 Codex 账号。本仓库提供侧栏和本机桥接服务，钢琴卷帘、乐器和工程撤销由宿主提供。
 
-## 试一段四小节的接力编曲
+**BarHandoff** is a third-party Codex sidebar for AI DAW on Windows. Edit MIDI notes by hand in the piano roll, then ask Codex to read the changes and continue the phrase in the same project. Specify the track and bar numbers in chat. Codex cannot see your mouse selection.
 
-先在测试工程里建一条电钢琴轨，写两小节短句。下面三步可以检查助手是否保留了你手动修改的音符。
+### 适合我的编曲环境吗？
 
-1. 选「只读」，发送「列出电钢琴轨第 2 小节最后两颗音符的音高、起拍和时值。先别写入。」
-2. 在钢琴卷帘里把最后一个音提高两个半音。再问「重新读取第 2 小节，告诉我最后一个音现在是多少。」核对它是否读到了新值。
-3. 选「可编曲」，发送「保留前两小节，只给电钢琴轨续写第 3、4 小节。沿用我刚改过的结尾动机。」试听后检查前两小节。需要还原时，用宿主的撤销功能逐步撤回。
+- **已有 AI DAW 工程，想在写旋律和手动改音之间来回切换。** 可以直接用侧栏读写当前工程，保留原来的时间轴和钢琴卷帘。
+- **想在其他宿主里直接加载 VST3，或只用浏览器编曲。** 本仓库只提供 AI DAW 应用扩展，不能当作通用插件或网页版工作站安装。
+- **只想先试 MIDI，是否要装音频模型？** 不需要。音轨分离和重演是可选功能。侧栏仍需可用的 Codex 账号和额度。
 
-这是一段可复现的操作示例。模型给出的音乐和回答会有差异。写入过程中如果又改了工程，侧栏会在后续写入前检查变更，遇到冲突时可能暂停。停止不会撤回已完成的操作。
+## 手动改了音符，怎样让 AI 从第 3 小节接着写？
+
+先用「只读」确认它看到了你刚改的音，再切到「可编曲」续写。**小节范围靠文字指定，侧栏看不到鼠标选区，也没有给其余小节加写保护。** 写入前请先保存工程。
+
+在一个 4/4 拍的练习工程里，建一条名为「电钢琴」的轨道，准备四小节 MIDI 片段。先写两小节单音旋律，留空后两小节。
+
+| 步骤 | 操作或可直接发送的指令 | 怎样检查 |
+| --- | --- | --- |
+| 1 · 只读 | 列出电钢琴轨第 1、2 小节各音符的 MIDI 音高、起拍和时值。先别写入。 | 记下最后一个音的音高。 |
+| 2 · 手动修改 | 等回复结束，在钢琴卷帘里把最后一个音向上拖两个半音，起拍和时值保持不变。 | 记下修改后的音高，先别告诉 Codex。 |
+| 3 · 再次只读 | 重新读取当前工程，电钢琴轨第 2 小节最后一个音现在是多少？ | 音高应比第 1 步高 2。例如原来是 62，现在应读到 64。数值不符就先停下。 |
+| 4 · 可编曲 | 保留电钢琴轨前两小节，沿用刚改过的结尾动机，只续写第 3、4 小节。不要动其他轨。完成后读回核对。 | 检查新音符的位置，并核对前两小节，尤其是自己拖过的那个音。 |
+
+上表是练习步骤，示例音高取决于你写的旋律。若结果超出范围，用宿主的撤销功能逐步还原。点击「停止」只中断后续操作，已写入的音符仍在工程里。
+
+### 为什么要先读回再写？
+
+BarHandoff 通过 AI DAW 的本机 MCP 读取当前工程。工程概览用于找轨道和片段，具体音高要再读片段音符。等一次回复结束后再手动编辑，可以让下一轮从新状态开始。
+
+| 你要确认的事 | 可以检查的实现 |
+| --- | --- |
+| 如何找到刚才改过的音？ | [编曲指令](codex.cjs#L12-L14)要求先查工程和操作记录，再按片段读取音符。 |
+| 「只读」能写音符吗？ | [读写检查](workstation.cjs#L104-L114)限制可用操作。[只读测试](tests.cjs#L77-L84)验证能读音符、不能添加音符。 |
+| 生成中我又动了工程会怎样？ | [冲突处理](recovery.cjs#L45-L85)会检查变更，无法安全合并时停止后续写入。[冲突测试](tests.cjs#L69-L76)展示了这种情况。 |
 
 ## 安装与启动
 
@@ -28,7 +51,15 @@ node setup.cjs
 python launch.py
 ```
 
-在右侧打开「Codex 编曲」。看不到入口时检查宿主的应用扩展与面板菜单。若出现同名扩展冲突，保留原安装，先核对扩展目录。需要停用时，在 AI DAW 的应用扩展设置里关闭该扩展。
+**如何确认装对了？** [安装脚本](setup.cjs#L12-L39)注册的本地扩展 ID 是 `local-codex-music`，中文面板叫「Codex 编曲」，英文叫「Codex Studio」。确认安装输出显示 `loaded`，在 AI DAW 右侧打开面板，选「只读」询问当前工程的轨道名称，和时间轴逐条核对。
+
+| 遇到的问题 | 先检查这里 |
+| --- | --- |
+| 找不到侧栏 | 检查宿主版本、应用扩展设置和面板菜单。若同名扩展来自其他目录，保留原安装，先核对来源。 |
+| 能聊天但读不到音符 | 检查本机 MCP 是否启用、工程是否正确，以及目标片段是否为 MIDI。音频波形没有可直接读取的 MIDI 音符。 |
+| 能读到但没有写入 | 先确认上一轮已经结束，再查看是否仍处于「只读」或出现工程冲突提示。核对最新内容后再发起操作。 |
+
+需要停用时，在 AI DAW 的应用扩展设置里关闭该扩展。
 
 ## 可选的音频功能
 
@@ -57,7 +88,7 @@ python -m pip install -r requirements-audio.txt
 | 工程读写与冲突检查 | [workstation.cjs](workstation.cjs) |
 | 参考音频处理 | [references.cjs](references.cjs) |
 
-无需真实模型调用即可运行核心测试：
+下面的核心测试使用隔离的测试数据，检查权限、冲突和恢复逻辑。它们不会调用真实模型，也不能证明某一次续写遵守了小节范围。实际编曲请按上面的四小节练习核对。
 
 ```powershell
 node --test tests.cjs access.test.cjs recovery.test.cjs
