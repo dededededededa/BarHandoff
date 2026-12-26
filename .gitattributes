@@ -1,0 +1,2 @@
+* text=auto eol=lf
+vendor/marked/marked.umd.js -text
